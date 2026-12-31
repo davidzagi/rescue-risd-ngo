@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { GALLERY } from '@/data/site-data';
+import GalleryTabs from '@/components/gallery/GalleryTabs';
 import ImageLightbox from '@/components/gallery/ImageLightbox';
 
 type GalleryImage = { src: string; alt: string };
@@ -60,25 +61,11 @@ export default function GalleryPage() {
       {/* Initiative tabs */}
       <div className="sticky top-0 z-10 bg-[#f5f3ef]/95 backdrop-blur-sm border-b border-[#094C3B]/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-1 pt-4 pb-3 overflow-x-auto scrollbar-hide">
-            {GALLERY.initiatives.map((init) => (
-              <button
-                key={init.id}
-                type="button"
-                onClick={() => setActiveInitiative(init.id)}
-                className={`
-                  px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200
-                  ${
-                    activeInitiative === init.id
-                      ? 'bg-[#094C3B] text-white shadow-md'
-                      : 'text-gray-600 hover:bg-[#094C3B]/10 hover:text-[#094C3B]'
-                  }
-                `}
-              >
-                {init.label}
-              </button>
-            ))}
-          </div>
+          <GalleryTabs
+            tabs={GALLERY.initiatives}
+            activeId={activeInitiative}
+            onSelect={setActiveInitiative}
+          />
         </div>
       </div>
 

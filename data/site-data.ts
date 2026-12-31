@@ -442,6 +442,16 @@ export const GALLERY = {
     'Moments from our initiatives—community, impact, and the people we serve.',
   initiatives: [
     {
+      id: 'yalwan-duguri-graduation',
+      label: 'Yalwan Duguri Graduation',
+      imageCount: 25,
+      program: 'Stronger Women, Stronger Nations Program — Women’s Graduation',
+      description: [
+        'Moments from the graduation of 147 women under the Stronger Women, Stronger Nations Program, funded by Women for Women International, in Yalwan Duguri, Alkaleri Local Government Area of Bauchi State.',
+        'Held on December 16, 2026, the ceremony brought graduates together with community members and guests for speeches, certificate presentations, and celebration.',
+      ],
+    },
+    {
       id: 'women-for-women-international',
       label: 'Women for Women International',
       imageCount: 32,
